@@ -10,6 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "seed": "tsx scripts/seed.ts",
+    "brand:build": "tsx scripts/build-brand.ts",
     "products:build": "tsx scripts/build-products.ts",
     "format": "prettier --write ."
   },
@@ -39,6 +40,7 @@
     "eslint-config-next": "16.5.3",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.16",
     "typescript": "^5",

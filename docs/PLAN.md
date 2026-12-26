@@ -12,10 +12,10 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 
 ## Phase 1 — Brand, design system & layout (Days 2–4)
 - [x] Tokens + fonts (Fraunces, Inter Tight) per DESIGN.md §3–5
-- [ ] Logo components from `brand/logo/` (Logo, LogoLight, Mark), favicon + PWA icons
-- [ ] UI primitives (DESIGN.md §6)
+- [x] Logo components from `brand/logo/` (Logo, LogoLight, Mark), favicon + PWA icons
+- [x] UI primitives (DESIGN.md §6)
 - [ ] AnnouncementBar, Header (transparent → solid), MegaMenu, MobileNav, Footer, MobileActionBar
-- [ ] `/dev/ui` playground
+- [x] `/dev/ui` playground
 - [ ] Motion helpers: Reveal, ImageReveal
 
 ## Phase 2 — Product data (Days 5–8) ⭐

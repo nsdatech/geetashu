@@ -21,6 +21,11 @@
   --color-on-dark: #f6f1ea;
   --color-on-dark-muted: #b9a593;
   --color-danger: #a3301f; /* form errors only */
+  /* Logo inks, only for components/brand/Logo.tsx */
+  --color-logo-espresso: #24170f;
+  --color-logo-cream: #f5efe6;
+  --color-logo-tan: #d9b48f;
+  --color-logo-umber: #6b5a4e;
 
   /* Type */
   --font-serif: var(--font-fraunces), Georgia, serif;
