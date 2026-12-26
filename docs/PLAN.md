@@ -11,7 +11,7 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 - [ ] Send the client the questions below and CONTENT.md §7
 
 ## Phase 1 — Brand, design system & layout (Days 2–4)
-- [ ] Tokens + fonts (Fraunces, Inter Tight) per DESIGN.md §3–5
+- [x] Tokens + fonts (Fraunces, Inter Tight) per DESIGN.md §3–5
 - [ ] Logo components from `brand/logo/` (Logo, LogoLight, Mark), favicon + PWA icons
 - [ ] UI primitives (DESIGN.md §6)
 - [ ] AnnouncementBar, Header (transparent → solid), MegaMenu, MobileNav, Footer, MobileActionBar
