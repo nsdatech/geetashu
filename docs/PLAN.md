@@ -22,7 +22,7 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 - [x] Models + Zod schemas (SPEC.md §3)
 - [x] Series seed (10 series + 5 other categories) from CONTENT.md §3
 - [x] Transcribe all product codes from `docs/reference/catalogue-pages/` into `src/data/products.json`
-- [ ] Match codes to crops; produce `needs-review.md` for uncertain items
+- [x] Match codes to crops; produce `needs-review.md` for uncertain items
 - [x] Spaces seed + product → space tagging rules
 - [x] `scripts/seed.ts` (idempotent), `lib/queries.ts`
 

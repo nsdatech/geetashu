@@ -59,4 +59,28 @@ describe("products.json", () => {
     });
     expect(outside.map((p) => p.code)).toEqual([]);
   });
+
+  it("gives every confirmed product a main image from its own page", () => {
+    const wrong = seedProducts.filter((p) => {
+      if (p.needsReview) return false;
+      const page = String(p.catalogPage).padStart(3, "0");
+      return (
+        p.images[0]?.kind !== "main" ||
+        !p.images[0].src.startsWith(`/images/products/clean/p${page}-`)
+      );
+    });
+    expect(wrong.map((p) => p.code)).toEqual([]);
+  });
+
+  it("never uses one image for two confirmed products", () => {
+    const srcs = seedProducts
+      .filter((p) => !p.needsReview)
+      .flatMap((p) => p.images.map((image) => image.src));
+    expect(new Set(srcs).size).toBe(srcs.length);
+  });
+
+  it("says why a product needs review", () => {
+    for (const p of seedProducts)
+      expect(Boolean(p.reviewNote), p.code).toBe(p.needsReview);
+  });
 });
