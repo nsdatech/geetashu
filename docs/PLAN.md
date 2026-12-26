@@ -29,13 +29,13 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 ## Phase 3 — Home page (Days 9–11)
 - [x] Hero (image fades, product tag, stats)
 - [x] Collections (5×2 / swipe row)
-- [ ] Diamond spotlight
-- [ ] Ergonomics
-- [ ] Spaces
-- [ ] Showroom banner, Trusted by + GeM badge
-- [ ] Lounge strip, Promise
-- [ ] Catalogue + quote form, contact cards
-- [ ] Motion; compare with references at all widths
+- [x] Diamond spotlight
+- [x] Ergonomics
+- [x] Spaces
+- [x] Showroom banner, Trusted by + GeM badge
+- [x] Lounge strip, Promise
+- [x] Catalogue + quote form, contact cards
+- [x] Motion; compare with references at all widths
 
 ## Phase 4 — Catalogue pages (Days 12–15)
 - [ ] `/collections`, `/collections/[series]` with back-type filters

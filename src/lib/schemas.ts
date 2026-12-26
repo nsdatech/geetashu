@@ -168,7 +168,7 @@ export const quoteRequestSchema = z.object({
   email: optionalEmail,
   company: optionalText(120),
   city: z.string().trim().min(2, "Enter your city").max(80),
-  requirementType: z.enum(requirementTypes),
+  requirementType: z.enum(requirementTypes, "Choose a requirement"),
   timeline: z.enum(timelines).optional(),
   items: z
     .array(
