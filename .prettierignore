@@ -1,0 +1,10 @@
+.next
+node_modules
+package-lock.json
+AGENTS.md
+CLAUDE.md
+README.md
+docs
+brand
+public
+logs
