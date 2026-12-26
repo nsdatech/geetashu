@@ -50,8 +50,8 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 - [x] Analytics events
 
 ## Phase 6 — Content pages (Days 18–19)
-- [ ] `/about`, `/ergonomics`, `/projects`, `/gem`, `/catalogue`, `/contact`
-- [ ] `/privacy-policy`, `/terms`, not-found, error
+- [x] `/about`, `/ergonomics`, `/projects`, `/gem`, `/catalogue`, `/contact`
+- [x] `/privacy-policy`, `/terms`, not-found, error
 
 ## Phase 7 — Admin (Days 20–22)
 - [ ] Auth + guard + admin seed

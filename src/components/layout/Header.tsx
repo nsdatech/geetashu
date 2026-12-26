@@ -34,6 +34,8 @@ type HeaderProps = {
   series: NavSeries[];
   spaces: NavSpace[];
   settings: ShellSettings;
+  /** Never transparent, whatever the segment. */
+  solid?: boolean;
 };
 
 /** The active segment is unknown while prerendering some dynamic routes. */
@@ -66,12 +68,14 @@ function HeaderBar({
   series,
   spaces,
   settings,
+  solid = false,
   segment,
 }: HeaderProps & {
   /** First URL segment, null on the home page, undefined while unknown. */
   segment: string | null | undefined;
 }) {
-  const overlay = segment !== undefined && DARK_HERO_SEGMENTS.includes(segment);
+  const overlay =
+    !solid && segment !== undefined && DARK_HERO_SEGMENTS.includes(segment);
   const scrolled = useScrolled();
   const quoteCount = useQuoteCount();
   const [menu, setMenu] = useState<"series" | "spaces" | null>(null);

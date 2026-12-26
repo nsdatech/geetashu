@@ -14,6 +14,12 @@ export function whatsappHref(number: string | null | undefined, text: string) {
   return `https://wa.me/${full}?text=${encodeURIComponent(text)}`;
 }
 
+/** Google Maps directions to a written address, for when there is no map link. */
+export function directionsHref(address: string[]) {
+  const destination = encodeURIComponent(address.join(", "));
+  return `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
+}
+
 export function instagramHref(handle: string) {
   return `https://www.instagram.com/${handle.replace(/^@/, "")}`;
 }

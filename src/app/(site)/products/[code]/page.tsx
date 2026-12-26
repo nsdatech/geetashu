@@ -50,7 +50,7 @@ async function load(slug: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await load((await params).code);
-  if (!found) return {};
+  if (!found) return { title: "Page not found | Gee Tashu Furniture" };
   const { product, series } = found;
   const image = mainImage(product);
 

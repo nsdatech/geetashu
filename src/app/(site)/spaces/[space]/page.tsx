@@ -29,10 +29,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const space = await getSpaceBySlug((await params).space);
-  if (!space) return {};
+  if (!space) return { title: "Page not found | Gee Tashu Furniture" };
 
   return pageMetadata({
-    title: `${space.name} —${space.line} | Gee Tashu`,
+    title: `${space.name} — ${space.line} | Gee Tashu`,
     description: `Gee Tashu furniture for ${space.name.toLowerCase()}. ${space.line}. Browse the models by series and request a quote.`,
     path: `/spaces/${space.slug}`,
     image: { src: space.image, alt: space.name },

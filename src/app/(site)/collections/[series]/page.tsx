@@ -28,7 +28,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const series = await getSeriesBySlug((await params).series);
-  if (!series) return {};
+  if (!series) return { title: "Page not found | Gee Tashu Furniture" };
   const label = seriesLabel(series);
   const kind =
     series.category === "seating"

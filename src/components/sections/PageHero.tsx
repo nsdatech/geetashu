@@ -14,11 +14,11 @@ type PageHeroProps = {
   /** Room photo: the hero turns espresso and the photo fades into it. */
   photo?: string;
   /** Product cut-out on stone, used when there is no photo. */
-  cutout: string;
+  cutout?: string;
   children?: ReactNode;
 };
 
-/** Opening of the series and space pages. The images are decorative. */
+/** Opening of the series, space and content pages. The images are decorative. */
 export function PageHero({
   crumbs,
   eyebrow,
@@ -49,7 +49,8 @@ export function PageHero({
           />
           <div
             aria-hidden
-            className="absolute inset-0 bg-linear-to-t from-esp-900 to-transparent to-40% lg:bg-linear-to-r lg:to-45%"
+            // One pixel larger, or the photo's edge shows as a hairline.
+            className="absolute -inset-px bg-linear-to-t from-esp-900 to-transparent to-40% lg:bg-linear-to-r lg:to-45%"
           />
         </div>
       )}
@@ -86,7 +87,7 @@ export function PageHero({
             {children}
           </div>
         </div>
-        {!photo && (
+        {!photo && cutout && (
           <div className="relative h-60 md:h-80 lg:h-95">
             <Image
               src={cutout}

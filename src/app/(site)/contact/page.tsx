@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { ContactInfo } from "@/components/sections/ContactInfo";
+import { ShowroomMap } from "@/components/sections/ShowroomMap";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { TextLink } from "@/components/ui/TextLink";
+import { directionsHref } from "@/lib/contact";
 import { pageMetadata } from "@/lib/metadata";
 import { getSettings } from "@/lib/queries";
 
@@ -14,9 +16,9 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
 });
 
-/** TODO(P14): add the map once settings have a Google Maps link. */
+/** TODO(content): the map searches for the printed address; check that the pin is right. */
 export default async function ContactPage() {
-  const { phones, whatsapp } = await getSettings();
+  const { phones, whatsapp, address, mapUrl } = await getSettings();
 
   return (
     <>
@@ -40,6 +42,15 @@ export default async function ContactPage() {
           </section>
         </div>
       </div>
+      <section
+        aria-label="Showroom map"
+        className="wrap pt-10 pb-4 lg:pt-16 lg:pb-0"
+      >
+        <ShowroomMap
+          address={address.lines}
+          directionsUrl={mapUrl ?? directionsHref(address.lines)}
+        />
+      </section>
       <ContactInfo />
     </>
   );
