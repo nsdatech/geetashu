@@ -7,13 +7,13 @@ import {
   companyLinks,
   type NavSeries,
   type NavSpace,
-  type SiteSettings,
+  type ShellSettings,
 } from "@/lib/site";
 
 type FooterProps = {
   series: NavSeries[];
   spaces: NavSpace[];
-  settings: SiteSettings;
+  settings: ShellSettings;
 };
 
 async function getYear() {

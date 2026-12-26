@@ -13,7 +13,7 @@ import {
   navLinks,
   type NavSeries,
   type NavSpace,
-  type SiteSettings,
+  type ShellSettings,
 } from "@/lib/site";
 import { SeriesMenu, SpacesMenu } from "./MegaMenu";
 import { MobileNav } from "./MobileNav";
@@ -31,7 +31,7 @@ const SOLID_AFTER = 40;
 type HeaderProps = {
   series: NavSeries[];
   spaces: NavSpace[];
-  settings: SiteSettings;
+  settings: ShellSettings;
 };
 
 /** The active segment is unknown while prerendering some dynamic routes. */

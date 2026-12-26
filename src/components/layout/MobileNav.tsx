@@ -13,14 +13,14 @@ import {
   navLinks,
   type NavSeries,
   type NavSpace,
-  type SiteSettings,
+  type ShellSettings,
 } from "@/lib/site";
 import { Thumb } from "./Thumb";
 
 type MobileNavProps = {
   series: NavSeries[];
   spaces: NavSpace[];
-  settings: SiteSettings;
+  settings: ShellSettings;
   /** Tone of the menu button, which sits in the header. */
   tone: "light" | "dark";
 };

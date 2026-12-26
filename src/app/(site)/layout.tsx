@@ -2,15 +2,21 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
-import { navSeries, navSpaces, siteSettings } from "@/lib/site";
+import { getSeatingSeries, getSettings, getSpaces } from "@/lib/queries";
+import { toNavSeries, toNavSpace, toShellSettings } from "@/lib/site";
 
-const shell = {
-  series: navSeries,
-  spaces: navSpaces,
-  settings: siteSettings,
-};
+export default async function SiteLayout({ children }: LayoutProps<"/">) {
+  const [series, spaces, settings] = await Promise.all([
+    getSeatingSeries(),
+    getSpaces(),
+    getSettings(),
+  ]);
+  const shell = {
+    series: series.map(toNavSeries),
+    spaces: spaces.map(toNavSpace),
+    settings: toShellSettings(settings),
+  };
 
-export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       <AnnouncementBar />
@@ -21,7 +27,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <Footer {...shell} />
-      <MobileActionBar settings={siteSettings} />
+      <MobileActionBar settings={shell.settings} />
     </>
   );
 }

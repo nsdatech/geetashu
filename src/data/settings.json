@@ -12,5 +12,24 @@
   "instagram": "gee_tashu_furniture",
   "mapUrl": null,
   "hours": null,
-  "gemUrl": null
+  "gemUrl": null,
+  "catalogueUrl": null,
+  "stats": [
+    {
+      "value": "300+",
+      "label": "Seating models"
+    },
+    {
+      "value": "10",
+      "label": "Seating series"
+    },
+    {
+      "value": "17+",
+      "label": "Years of craft"
+    },
+    {
+      "value": "GeM",
+      "label": "Government listed"
+    }
+  ]
 }

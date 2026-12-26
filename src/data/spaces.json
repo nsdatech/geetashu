@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "executive-cabins",
+    "name": "Executive cabins",
+    "line": "High-back chairs with presence",
+    "image": "/images/products/clean/p004-01.jpg",
+    "recommendedSeries": ["diamond", "platinum", "gold"],
+    "order": 1,
+    "isPublished": true
+  },
+  {
+    "slug": "workstations",
+    "name": "Workstations",
+    "line": "Ergonomic mesh for focused work",
+    "image": "/images/products/clean/p059-01.jpg",
+    "recommendedSeries": ["ergo", "task-ergo", "silver"],
+    "order": 2,
+    "isPublished": true
+  },
+  {
+    "slug": "home-office",
+    "name": "Home office",
+    "line": "Comfort for work from home",
+    "image": "/images/products/clean/p087-00.jpg",
+    "recommendedSeries": ["task-ergo", "ergo"],
+    "order": 3,
+    "isPublished": true
+  },
+  {
+    "slug": "meeting-visitor",
+    "name": "Meeting & visitor",
+    "line": "Cantilever and four-leg chairs",
+    "image": "/images/products/clean/p046-02.jpg",
+    "recommendedSeries": ["divinity", "visitor-chairs", "silver"],
+    "order": 4,
+    "isPublished": true
+  },
+  {
+    "slug": "training-education",
+    "name": "Training & education",
+    "line": "Tablet-arm and stackable seating",
+    "image": "/images/products/clean/p093-00.jpg",
+    "recommendedSeries": ["training", "school-furniture"],
+    "order": 5,
+    "isPublished": true
+  },
+  {
+    "slug": "cafeteria-lounge",
+    "name": "Cafeteria & lounge",
+    "line": "Colour and comfort for shared spaces",
+    "image": "/images/products/clean/p098-00.jpg",
+    "recommendedSeries": ["bistro", "lounge", "center-tables"],
+    "order": 6,
+    "isPublished": true
+  }
+]

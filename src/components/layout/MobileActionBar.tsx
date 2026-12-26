@@ -2,13 +2,13 @@ import { MessageCircle, Phone, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 import { telHref, whatsappHref } from "@/lib/contact";
-import { whatsappGreeting, type SiteSettings } from "@/lib/site";
+import { whatsappGreeting, type ShellSettings } from "@/lib/site";
 
 /**
  * Fixed Call · WhatsApp · Get a quote bar below `md`. WhatsApp appears as soon
  * as settings hold a valid number; until then the other two share the width.
  */
-export function MobileActionBar({ settings }: { settings: SiteSettings }) {
+export function MobileActionBar({ settings }: { settings: ShellSettings }) {
   const whatsapp = whatsappHref(settings.whatsapp, whatsappGreeting);
   const buttonClasses = "gap-2 px-2 text-[0.90625rem]";
 

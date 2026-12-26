@@ -19,12 +19,12 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 - [x] Motion helpers: Reveal, ImageReveal
 
 ## Phase 2 — Product data (Days 5–8) ⭐
-- [ ] Models + Zod schemas (SPEC.md §3)
-- [ ] Series seed (10 series + 5 other categories) from CONTENT.md §3
+- [x] Models + Zod schemas (SPEC.md §3)
+- [x] Series seed (10 series + 5 other categories) from CONTENT.md §3
 - [ ] Transcribe all product codes from `docs/reference/catalogue-pages/` into `src/data/products.json`
 - [ ] Match codes to crops; produce `needs-review.md` for uncertain items
 - [ ] Spaces seed + product → space tagging rules
-- [ ] `scripts/seed.ts` (idempotent), `lib/queries.ts`
+- [x] `scripts/seed.ts` (idempotent), `lib/queries.ts`
 
 ## Phase 3 — Home page (Days 9–11)
 - [ ] Hero (image fades, product tag, stats)
