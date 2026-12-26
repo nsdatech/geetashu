@@ -11,6 +11,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/Logo";
+import { StackedLogo } from "@/components/brand/StackedLogo";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { Badge } from "@/components/ui/Badge";
@@ -87,7 +88,7 @@ export default function UiPlayground() {
       <Block title="Logo">
         <div className="flex flex-wrap items-center gap-10">
           <Logo variant="dark" />
-          <Logo variant="stacked" className="h-48" />
+          <StackedLogo />
           <Logo variant="mark" className="h-16" />
           <Logo variant="mark" className="h-6" />
         </div>

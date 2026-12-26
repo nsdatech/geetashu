@@ -40,7 +40,7 @@ export async function Hero() {
         <Link
           data-hero="tag"
           href="/products/ghd-1912"
-          className="absolute bottom-4 left-5 flex items-center gap-3 rounded-pill border border-on-dark/16 bg-on-dark/8 py-2.5 pr-5 pl-2.5 text-small leading-snug backdrop-blur-md hover:border-on-dark/40 md:left-6 lg:top-82 lg:right-[min(27vw,400px)] lg:bottom-auto lg:left-auto"
+          className="absolute bottom-4 left-5 flex items-center gap-3 rounded-pill border border-on-dark/16 bg-esp-800/80 py-2.5 pr-5 pl-2.5 text-small leading-snug backdrop-blur-md hover:border-on-dark/40 md:left-6 lg:top-82 lg:right-[min(27vw,400px)] lg:bottom-auto lg:left-auto"
         >
           <span className="flex size-7.5 shrink-0 items-center justify-center rounded-pill bg-cog-500 after:size-2 after:rounded-pill after:bg-paper" />
           <span className="whitespace-nowrap">

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
-import { chairPath, horizontalPaths, stackedPaths } from "./logo-paths";
+import { chairPath, horizontalPaths } from "./logo-paths";
 
-export type LogoVariant = "dark" | "light" | "stacked" | "mark" | "mark-light";
+export type LogoVariant = "dark" | "light" | "mark" | "mark-light";
 
 type LogoProps = {
   /** `dark` and `mark` go on light backgrounds, `light` and `mark-light` on espresso. */
@@ -12,44 +12,26 @@ type LogoProps = {
   decorative?: boolean;
 };
 
-const viewBox: Record<LogoVariant, string> = {
-  dark: "0 0 306 72",
-  light: "0 0 306 72",
-  stacked: "0 0 210 190",
-  mark: "0 0 64 64",
-  "mark-light": "0 0 64 64",
-};
-
 const ink = "transition-colors duration-300";
 
+/** For the square version with the tagline, see <StackedLogo>. */
 export function Logo({
   variant = "dark",
   className,
   decorative = false,
 }: LogoProps) {
   const light = variant === "light" || variant === "mark-light";
+  const markOnly = variant === "mark" || variant === "mark-light";
 
   return (
     <svg
-      viewBox={viewBox[variant]}
+      viewBox={markOnly ? "0 0 64 64" : "0 0 306 72"}
       className={cn("block h-11 w-auto shrink-0", className)}
       {...(decorative
         ? { "aria-hidden": true }
         : { role: "img", "aria-label": "Gee Tashu Furniture" })}
     >
-      {variant === "stacked" ? (
-        <>
-          <Mark light={false} transform="translate(62.333 3.333) scale(1.3333)" />
-          <path d={stackedPaths.name} className="fill-logo-espresso" />
-          <path d={stackedPaths.furniture} className="fill-cog-500" />
-          <path
-            d="M45 162H165"
-            strokeWidth="0.8"
-            className="stroke-cog-500"
-          />
-          <path d={stackedPaths.tagline} className="fill-logo-umber" />
-        </>
-      ) : variant === "mark" || variant === "mark-light" ? (
+      {markOnly ? (
         <Mark light={light} />
       ) : (
         <>
@@ -71,7 +53,13 @@ export function Logo({
   );
 }
 
-function Mark({ light, transform }: { light: boolean; transform?: string }) {
+export function Mark({
+  light,
+  transform,
+}: {
+  light: boolean;
+  transform?: string;
+}) {
   return (
     <g transform={transform}>
       <circle

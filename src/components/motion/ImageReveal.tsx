@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { gsap, isAlreadySeen, MOTION_OK, REVEAL_START, useGSAP } from "./gsap";
+import { isAlreadySeen, REVEAL_START, useMotion } from "./useMotion";
 
 type ImageRevealProps = {
   children: ReactNode;
@@ -18,35 +18,21 @@ type ImageRevealProps = {
 export function ImageReveal({ children, className }: ImageRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      const element = ref.current;
-      if (!element) return;
-
-      const media = gsap.matchMedia();
-      media.add(MOTION_OK, () => {
-        if (isAlreadySeen(element)) return;
-        const radius = getComputedStyle(element).borderTopLeftRadius;
-        gsap.fromTo(
-          element,
-          { clipPath: `inset(14% 9% 14% 9% round ${radius})` },
-          {
-            clipPath: `inset(0% 0% 0% 0% round ${radius})`,
-            duration: 1.2,
-            ease: "power3.out",
-            clearProps: "clipPath",
-            scrollTrigger: {
-              trigger: element,
-              start: REVEAL_START,
-              once: true,
-            },
-          },
-        );
-      });
-      return () => media.revert();
-    },
-    { scope: ref },
-  );
+  useMotion(ref, (gsap, element) => {
+    if (isAlreadySeen(element)) return;
+    const radius = getComputedStyle(element).borderTopLeftRadius;
+    gsap.fromTo(
+      element,
+      { clipPath: `inset(14% 9% 14% 9% round ${radius})` },
+      {
+        clipPath: `inset(0% 0% 0% 0% round ${radius})`,
+        duration: 1.2,
+        ease: "power3.out",
+        clearProps: "clipPath",
+        scrollTrigger: { trigger: element, start: REVEAL_START, once: true },
+      },
+    );
+  });
 
   return (
     <div ref={ref} className={cn("relative overflow-hidden", className)}>

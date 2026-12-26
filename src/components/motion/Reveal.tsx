@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, isAlreadySeen, MOTION_OK, REVEAL_START, useGSAP } from "./gsap";
+import { isAlreadySeen, REVEAL_START, useMotion } from "./useMotion";
 
 type RevealProps = {
   children: ReactNode;
@@ -31,38 +31,23 @@ export function Reveal({
   // Every allowed tag takes the same props; one type keeps the ref simple.
   const Tag = (as ?? "div") as "div";
 
-  useGSAP(
-    () => {
-      const element = ref.current;
-      if (!element) return;
-
-      const media = gsap.matchMedia();
-      media.add(MOTION_OK, () => {
-        if (isAlreadySeen(element)) return;
-        const targets = stagger ? Array.from(element.children) : element;
-        gsap.fromTo(
-          targets,
-          { y: 28, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-            delay,
-            ease: "power3.out",
-            stagger: stagger ? 0.06 : 0,
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: element,
-              start: REVEAL_START,
-              once: true,
-            },
-          },
-        );
-      });
-      return () => media.revert();
-    },
-    { scope: ref, dependencies: [stagger, delay] },
-  );
+  useMotion(ref, (gsap, element) => {
+    if (isAlreadySeen(element)) return;
+    gsap.fromTo(
+      stagger ? Array.from(element.children) : element,
+      { y: 28, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        delay,
+        ease: "power3.out",
+        stagger: stagger ? 0.06 : 0,
+        clearProps: "transform,opacity",
+        scrollTrigger: { trigger: element, start: REVEAL_START, once: true },
+      },
+    );
+  });
 
   return (
     <Tag ref={ref} className={className}>
