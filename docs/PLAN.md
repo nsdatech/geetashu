@@ -27,8 +27,8 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 - [x] `scripts/seed.ts` (idempotent), `lib/queries.ts`
 
 ## Phase 3 — Home page (Days 9–11)
-- [ ] Hero (image fades, product tag, stats)
-- [ ] Collections (5×2 / swipe row)
+- [x] Hero (image fades, product tag, stats)
+- [x] Collections (5×2 / swipe row)
 - [ ] Diamond spotlight
 - [ ] Ergonomics
 - [ ] Spaces
