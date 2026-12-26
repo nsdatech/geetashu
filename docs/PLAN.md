@@ -38,8 +38,8 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 - [x] Motion; compare with references at all widths
 
 ## Phase 4 — Catalogue pages (Days 12–15)
-- [ ] `/collections`, `/collections/[series]` with back-type filters
-- [ ] `/products/[code]` with gallery, Add to quote, WhatsApp, related products
+- [x] `/collections`, `/collections/[series]` with back-type filters
+- [x] `/products/[code]` with gallery, Add to quote, WhatsApp, related products
 - [ ] `/spaces`, `/spaces/[space]`
 - [ ] `/search`
 

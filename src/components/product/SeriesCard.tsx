@@ -11,16 +11,24 @@ type SeriesCardProps = {
   >;
   /** Darker stone, for alternating cards. */
   alt?: boolean;
+  /** Tighter below `sm`, for two columns on a phone. */
+  compact?: boolean;
   sizes: string;
 };
 
-export function SeriesCard({ series, alt = false, sizes }: SeriesCardProps) {
+export function SeriesCard({
+  series,
+  alt = false,
+  compact = false,
+  sizes,
+}: SeriesCardProps) {
   return (
     <Link
       href={`/collections/${series.slug}`}
       className={cn(
         "group relative flex h-full flex-col overflow-hidden rounded-card p-5 pb-5.5",
         alt ? "bg-stone-2" : "bg-stone",
+        compact && "max-sm:p-4",
       )}
     >
       {series.number && (
@@ -31,7 +39,12 @@ export function SeriesCard({ series, alt = false, sizes }: SeriesCardProps) {
           {String(series.number).padStart(2, "0")}
         </span>
       )}
-      <span className="relative mt-1.5 mb-3.5 block h-57.5">
+      <span
+        className={cn(
+          "relative mt-1.5 mb-3.5 block h-57.5",
+          compact && "max-sm:h-38",
+        )}
+      >
         <Image
           src={series.cardImage}
           alt=""
@@ -41,10 +54,20 @@ export function SeriesCard({ series, alt = false, sizes }: SeriesCardProps) {
         />
       </span>
       <h3 className="font-serif text-h3 text-esp-950">{series.name}</h3>
-      <p className="mt-1 pr-11 text-small text-ink/75">{series.positioning}</p>
+      <p
+        className={cn(
+          "mt-1 pr-11 text-small text-ink/75",
+          compact && "max-sm:pr-0",
+        )}
+      >
+        {series.positioning}
+      </p>
       <span
         aria-hidden
-        className="absolute right-4.5 bottom-5.5 flex size-9 items-center justify-center rounded-pill bg-paper text-ink transition-colors duration-200 group-hover:bg-esp-950 group-hover:text-on-dark"
+        className={cn(
+          "absolute right-4.5 bottom-5.5 flex size-9 items-center justify-center rounded-pill bg-paper text-ink transition-colors duration-200 group-hover:bg-esp-950 group-hover:text-on-dark",
+          compact && "max-sm:hidden",
+        )}
       >
         <ArrowUpRight className="size-4" />
       </span>

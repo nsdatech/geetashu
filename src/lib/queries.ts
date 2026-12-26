@@ -57,7 +57,8 @@ export async function getAllSeries(): Promise<Series[]> {
   return docs.map((doc) => clean(seriesSchema, doc));
 }
 
-export async function getProducts(): Promise<Product[]> {
+/** Every published product, including those a person still has to check. */
+async function getAllProducts(): Promise<Product[]> {
   "use cache";
   cacheTag(tags.products, tags.series);
   cacheLife("hours");
@@ -113,6 +114,25 @@ async function seriesSlugs() {
 }
 
 /* ---------- Lookups built on the cached lists ---------- */
+
+/**
+ * Products the site may show. Those with an unconfirmed code or photo
+ * (needsReview) are visible while developing and hidden in production.
+ */
+export async function getProducts() {
+  const products = await getAllProducts();
+  return process.env.NODE_ENV === "production"
+    ? products.filter((p) => !p.needsReview)
+    : products;
+}
+
+/** How many models of a series the filter above holds back. */
+export async function getHiddenCount(series: string) {
+  const [all, visible] = await Promise.all([getAllProducts(), getProducts()]);
+  const count = (list: Product[]) =>
+    list.filter((p) => p.series === series).length;
+  return count(all) - count(visible);
+}
 
 /** The ten numbered seating series. */
 export async function getSeatingSeries() {

@@ -1,5 +1,6 @@
 import { instagramHref } from "@/lib/contact";
-import type { SiteSettings } from "@/lib/schemas";
+import { describeProduct, seriesLabel, typeNoun } from "@/lib/products";
+import type { Product, Series, SiteSettings } from "@/lib/schemas";
 
 /**
  * Public origin without a trailing slash. TODO(env): set NEXT_PUBLIC_SITE_URL to
@@ -60,6 +61,61 @@ export function businessJsonLd(settings: SiteSettings) {
         ...(settings.mapUrl && { hasMap: settings.mapUrl }),
       },
     ],
+  };
+}
+
+export type Crumb = { label: string; href: string };
+
+export function breadcrumbJsonLd(crumbs: Crumb[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map(({ label, href }, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: label,
+      item: `${siteUrl()}${href}`,
+    })),
+  };
+}
+
+export function itemListJsonLd(name: string, products: Product[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: products.length,
+    itemListElement: products.map(({ code, slug }, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: code,
+      url: `${siteUrl()}/products/${slug}`,
+    })),
+  };
+}
+
+/** Without offers: prices are not published. */
+export function productJsonLd(product: Product, series: Series) {
+  const url = siteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: `${product.code} ${typeNoun(product)}`,
+    sku: product.code,
+    url: `${url}/products/${product.slug}`,
+    description: describeProduct(product, series),
+    category: seriesLabel(series),
+    ...(product.images.length > 0 && {
+      image: product.images.map(({ src }) => `${url}${src}`),
+    }),
+    brand: { "@type": "Brand", name: "Gee Tashu Furniture" },
+    ...(product.specs?.length && {
+      additionalProperty: product.specs.map(({ label, value }) => ({
+        "@type": "PropertyValue",
+        name: label,
+        value,
+      })),
+    }),
   };
 }
 

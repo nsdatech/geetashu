@@ -45,7 +45,6 @@
     "headline": "Designed for best comfort at work",
     "catalogPages": [45, 53],
     "cardImage": "/images/products/clean/p046-00.jpg",
-    "heroImage": "/images/lifestyle/lifestyle-silver.jpg",
     "order": 4,
     "isPublished": true
   },
@@ -58,7 +57,7 @@
     "headline": "Performance ergonomics",
     "catalogPages": [54, 82],
     "cardImage": "/images/products/clean/p059-01.jpg",
-    "heroImage": "/images/lifestyle/lifestyle-ergo.jpg",
+    "heroImage": "/images/lifestyle/lifestyle-quilted-office.jpg",
     "order": 5,
     "isPublished": true
   },
