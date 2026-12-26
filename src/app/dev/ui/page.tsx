@@ -6,10 +6,13 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/Logo";
+import { ImageReveal } from "@/components/motion/ImageReveal";
+import { Reveal } from "@/components/motion/Reveal";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
@@ -241,6 +244,32 @@ export default function UiPlayground() {
             error="Please tick this box"
           />
         </div>
+      </Block>
+
+      <Block title="Motion (scroll down; plays once)">
+        <Reveal>
+          <SectionHead eyebrow="Reveal" title="Fades *up* once." />
+        </Reveal>
+        <Reveal
+          as="ul"
+          stagger
+          className="mb-10 grid grid-cols-2 gap-4 md:grid-cols-4"
+        >
+          {["One", "Two", "Three", "Four"].map((name) => (
+            <li key={name} className="rounded-card bg-stone p-8 text-h3">
+              {name}
+            </li>
+          ))}
+        </Reveal>
+        <ImageReveal className="h-115 rounded-panel md:h-160">
+          <Image
+            src="/images/lifestyle/lifestyle-red-executive.jpg"
+            alt="Diamond Series executive chair in red in an office"
+            fill
+            sizes="(min-width: 1368px) 1320px, 95vw"
+            className="object-cover"
+          />
+        </ImageReveal>
       </Block>
     </main>
   );

@@ -16,7 +16,7 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 - [x] UI primitives (DESIGN.md §6)
 - [x] AnnouncementBar, Header (transparent → solid), MegaMenu, MobileNav, Footer, MobileActionBar
 - [x] `/dev/ui` playground
-- [ ] Motion helpers: Reveal, ImageReveal
+- [x] Motion helpers: Reveal, ImageReveal
 
 ## Phase 2 — Product data (Days 5–8) ⭐
 - [ ] Models + Zod schemas (SPEC.md §3)
