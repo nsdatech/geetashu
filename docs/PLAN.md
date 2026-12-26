@@ -14,7 +14,7 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 - [x] Tokens + fonts (Fraunces, Inter Tight) per DESIGN.md §3–5
 - [x] Logo components from `brand/logo/` (Logo, LogoLight, Mark), favicon + PWA icons
 - [x] UI primitives (DESIGN.md §6)
-- [ ] AnnouncementBar, Header (transparent → solid), MegaMenu, MobileNav, Footer, MobileActionBar
+- [x] AnnouncementBar, Header (transparent → solid), MegaMenu, MobileNav, Footer, MobileActionBar
 - [x] `/dev/ui` playground
 - [ ] Motion helpers: Reveal, ImageReveal
 
