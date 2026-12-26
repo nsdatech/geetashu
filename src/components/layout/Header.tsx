@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { Suspense, useCallback, useState, useSyncExternalStore } from "react";
 import { Logo } from "@/components/brand/Logo";
+import { SearchDialog } from "@/components/search/SearchDialog";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/cn";
@@ -144,6 +145,7 @@ function HeaderBar({
         </nav>
 
         <div className="flex items-center gap-2 md:gap-3">
+          <SearchDialog series={series} tone={tone} />
           <IconButton
             tone={tone}
             href="/search"

@@ -40,8 +40,8 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 ## Phase 4 — Catalogue pages (Days 12–15)
 - [x] `/collections`, `/collections/[series]` with back-type filters
 - [x] `/products/[code]` with gallery, Add to quote, WhatsApp, related products
-- [ ] `/spaces`, `/spaces/[space]`
-- [ ] `/search`
+- [x] `/spaces`, `/spaces/[space]`
+- [x] `/search`
 
 ## Phase 5 — Quote & enquiries (Days 16–17)
 - [ ] Quote store (localStorage) + header count + QuoteDrawer

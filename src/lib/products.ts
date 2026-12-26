@@ -34,6 +34,14 @@ export function pickByCode<P extends Pick<Product, "code">>(
   return codes.flatMap((code) => byCode.get(code) ?? []);
 }
 
+/** Series (or anything else with a slug) in the order of the given slugs. */
+export function pickBySlug<T extends { slug: string }>(
+  items: T[],
+  slugs: readonly string[],
+): T[] {
+  return slugs.flatMap((slug) => items.find((i) => i.slug === slug) ?? []);
+}
+
 /* ---------- Wording ---------- */
 
 /** Plural labels for the filter chips. */
