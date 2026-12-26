@@ -17,25 +17,10 @@ import { controlClasses } from "@/components/ui/Field";
 import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/cn";
 import { searchProducts, type SearchItem } from "@/lib/search";
+import { loadIndex } from "@/lib/search-index";
 import type { NavSeries } from "@/lib/site";
 
 const STEP = 24;
-
-let index: Promise<SearchItem[]> | undefined;
-
-/** Fetched once per visit, when search is first used. */
-function loadIndex() {
-  index ??= fetch("/api/search-index")
-    .then((response) => {
-      if (!response.ok) throw new Error(`Search index: ${response.status}`);
-      return response.json() as Promise<SearchItem[]>;
-    })
-    .catch((error) => {
-      index = undefined; // try again next time
-      throw error;
-    });
-  return index;
-}
 
 type SearchPanelProps = {
   series: Pick<NavSeries, "slug" | "name">[];

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clampQty, MAX_QTY, parseItems, withItem } from "./quote-store";
+import { clampQty, MAX_QTY, parseItems, withItem } from "./quote-items";
 
 describe("parseItems", () => {
   it("reads a stored list", () => {
@@ -8,6 +8,18 @@ describe("parseItems", () => {
       { code: "GMD-1908", qty: 2 },
     ];
     expect(parseItems(JSON.stringify(items))).toEqual(items);
+  });
+
+  it("repairs quantities and repeated codes", () => {
+    const stored = [
+      { code: "A", qty: 1.6 },
+      { code: "A", qty: 3 },
+      { code: "B", qty: -1 },
+    ];
+    expect(parseItems(JSON.stringify(stored))).toEqual([
+      { code: "A", qty: 5 },
+      { code: "B", qty: 1 },
+    ]);
   });
 
   it("treats missing or corrupt data as empty", () => {

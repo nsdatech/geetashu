@@ -192,12 +192,19 @@ export const contactMessageSchema = z.object({
   consent,
 });
 
-export const catalogueLeadSchema = z.object({
-  name: optionalText(80),
-  phone: z
-    .union([z.literal("").transform(() => undefined), indianMobile])
-    .optional(),
-});
+/** Both fields are optional, but a number may only be kept with consent. */
+export const catalogueLeadSchema = z
+  .object({
+    name: optionalText(80),
+    phone: z
+      .union([z.literal("").transform(() => undefined), indianMobile])
+      .optional(),
+    consent: z.boolean().optional(),
+  })
+  .refine(({ phone, consent }) => !phone || consent, {
+    path: ["consent"],
+    message: "Please agree, or leave the number empty",
+  });
 
 export type QuoteRequestInput = z.infer<typeof quoteRequestSchema>;
 export type ContactMessageInput = z.infer<typeof contactMessageSchema>;

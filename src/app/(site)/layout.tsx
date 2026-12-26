@@ -1,3 +1,4 @@
+import { Analytics } from "@/components/layout/Analytics";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -28,6 +29,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
       </main>
       <Footer {...shell} />
       <MobileActionBar settings={shell.settings} />
+      <Analytics />
     </>
   );
 }

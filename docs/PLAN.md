@@ -44,10 +44,10 @@ Tick boxes as you go. Each phase ends deployable. Build and check every UI task 
 - [x] `/search`
 
 ## Phase 5 — Quote & enquiries (Days 16–17)
-- [ ] Quote store (localStorage) + header count + QuoteDrawer
-- [ ] `/quote` page + `POST /api/quotes` (Zod, honeypot, rate limit, email)
-- [ ] Contact form + catalogue download lead capture
-- [ ] Analytics events
+- [x] Quote store (localStorage) + header count + QuoteDrawer
+- [x] `/quote` page + `POST /api/quotes` (Zod, honeypot, rate limit, email)
+- [x] Contact form + catalogue download lead capture
+- [x] Analytics events
 
 ## Phase 6 — Content pages (Days 18–19)
 - [ ] `/about`, `/ergonomics`, `/projects`, `/gem`, `/catalogue`, `/contact`

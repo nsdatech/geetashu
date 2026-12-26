@@ -7,7 +7,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { TextLink } from "@/components/ui/TextLink";
 import { cn } from "@/lib/cn";
-import { addToQuote, useQuoteQty } from "@/lib/quote-store";
+import { addToQuote, openQuoteDrawer, useQuoteQty } from "@/lib/quote-store";
 
 const FAILED =
   "Could not save this to your quote list. Please call us instead.";
@@ -58,7 +58,9 @@ export function AddToQuotePanel({ code }: { code: string }) {
           onClick={() => {
             const added = addToQuote(code, qty);
             setFailed(!added);
-            if (added) setQty(1);
+            if (!added) return;
+            setQty(1);
+            openQuoteDrawer();
           }}
           className="h-13 flex-1 px-3"
         >

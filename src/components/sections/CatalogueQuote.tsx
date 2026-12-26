@@ -62,7 +62,7 @@ export async function CatalogueQuote() {
             Share your requirement and our team will get back with options and
             pricing.
           </p>
-          <QuoteForm phone={phones[0]} whatsapp={whatsapp} />
+          <QuoteForm phone={phones[0]} whatsapp={whatsapp} source="home" />
         </div>
       </Reveal>
     </section>

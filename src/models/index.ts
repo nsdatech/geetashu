@@ -109,8 +109,16 @@ const settingsDefinition = new Schema(
   options,
 );
 
+/** Running numbers, e.g. the last quote request number. */
+const counterDefinition = new Schema({
+  _id: { type: String, required: true },
+  value: { type: Number, default: 0 },
+});
+
 const quoteDefinition = new Schema(
   {
+    /** Shown to the customer as "#1001". */
+    number: { type: Number, required: true, unique: true },
     name: text,
     phone: text,
     email: String,
@@ -121,7 +129,8 @@ const quoteDefinition = new Schema(
     items: [
       {
         _id: false,
-        product: ref("Product"),
+        /** Missing when a listed model has since left the catalogue. */
+        product: { type: Schema.Types.ObjectId, ref: "Product" },
         code: text,
         qty: { type: Number, required: true, min: 1 },
       },
@@ -152,6 +161,7 @@ const catalogueLeadDefinition = new Schema(
   {
     name: String,
     phone: String,
+    consent: Boolean,
     downloadedAt: { type: Date, default: Date.now },
   },
   options,
@@ -178,6 +188,7 @@ export const SeriesModel = model("Series", seriesDefinition);
 export const ProductModel = model("Product", productDefinition);
 export const SpaceModel = model("Space", spaceDefinition);
 export const SiteSettingsModel = model("SiteSettings", settingsDefinition);
+export const CounterModel = model("Counter", counterDefinition);
 export const QuoteRequestModel = model("QuoteRequest", quoteDefinition);
 export const ContactMessageModel = model("ContactMessage", contactDefinition);
 export const CatalogueLeadModel = model(

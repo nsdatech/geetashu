@@ -1,63 +1,40 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { track } from "@/lib/analytics";
+import {
+  clampQty,
+  MAX_ITEMS,
+  parseItems,
+  withItem,
+  type QuoteItem,
+} from "@/lib/quote-items";
 
-/**
- * Quote list in localStorage: model codes and quantities only.
- * TODO(P13): update and remove, for the drawer and the /quote page.
- */
-export const QUOTE_KEY = "gt-quote";
-export const QUOTE_EVENT = "gt-quote-change";
+/** Quote list in localStorage: model codes and quantities only. */
+const QUOTE_KEY = "gt-quote";
+const QUOTE_EVENT = "gt-quote-change";
+const OPEN_EVENT = "gt-quote-open";
 
-/** Same limits as quoteRequestSchema. */
-export const MAX_QTY = 9999;
-export const MAX_ITEMS = 100;
+const EMPTY: QuoteItem[] = [];
+let cache: { raw: string | null; items: QuoteItem[] } = {
+  raw: null,
+  items: EMPTY,
+};
 
-export type QuoteItem = { code: string; qty: number };
-
-export function clampQty(qty: number) {
-  return Number.isFinite(qty)
-    ? Math.min(MAX_QTY, Math.max(1, Math.round(qty)))
-    : 1;
-}
-
-function isItem(value: unknown): value is QuoteItem {
-  const item = value as QuoteItem | null;
-  return typeof item?.code === "string" && typeof item.qty === "number";
-}
-
-/** Reads a stored list. Tolerates missing or corrupt data. */
-export function parseItems(raw: string | null): QuoteItem[] {
-  if (!raw) return [];
+/** The same array until the stored text changes, as useSyncExternalStore needs. */
+function read(): QuoteItem[] {
+  let raw: string | null;
   try {
-    const items: unknown = JSON.parse(raw);
-    return Array.isArray(items) ? items.filter(isItem) : [];
+    raw = window.localStorage.getItem(QUOTE_KEY);
   } catch {
-    return [];
+    return EMPTY; // storage blocked by the browser
   }
+  if (raw !== cache.raw) cache = { raw, items: parseItems(raw) };
+  return cache.items;
 }
 
-/** Adds to the quantity when the model is already listed. */
-export function withItem(items: QuoteItem[], code: string, qty: number) {
-  if (!items.some((item) => item.code === code))
-    return [...items, { code, qty: clampQty(qty) }];
-  return items.map((item) =>
-    item.code === code ? { code, qty: clampQty(item.qty + qty) } : item,
-  );
-}
-
-function read() {
-  try {
-    return parseItems(window.localStorage.getItem(QUOTE_KEY));
-  } catch {
-    return []; // storage blocked by the browser
-  }
-}
-
-/** False when the list is full or the browser refuses to store it. */
-export function addToQuote(code: string, qty = 1): boolean {
-  const items = withItem(read(), code, qty);
-  if (items.length > MAX_ITEMS) return false;
+/** False when the browser refuses to store the list. */
+function write(items: QuoteItem[]) {
   try {
     window.localStorage.setItem(QUOTE_KEY, JSON.stringify(items));
   } catch {
@@ -67,6 +44,30 @@ export function addToQuote(code: string, qty = 1): boolean {
   return true;
 }
 
+/** False when the list is full or could not be stored. */
+export function addToQuote(code: string, qty = 1): boolean {
+  const items = withItem(read(), code, qty);
+  if (items.length > MAX_ITEMS || !write(items)) return false;
+  track("quote_add", { item_id: code, quantity: qty });
+  return true;
+}
+
+export function setQuoteQty(code: string, qty: number) {
+  write(
+    read().map((item) =>
+      item.code === code ? { code, qty: clampQty(qty) } : item,
+    ),
+  );
+}
+
+export function removeFromQuote(code: string) {
+  write(read().filter((item) => item.code !== code));
+}
+
+export function clearQuote() {
+  write([]);
+}
+
 function subscribe(onChange: () => void) {
   window.addEventListener("storage", onChange); // other tabs
   window.addEventListener(QUOTE_EVENT, onChange); // this tab
@@ -74,6 +75,11 @@ function subscribe(onChange: () => void) {
     window.removeEventListener("storage", onChange);
     window.removeEventListener(QUOTE_EVENT, onChange);
   };
+}
+
+/** The list, or null while the page is still hydrating. */
+export function useQuoteItems() {
+  return useSyncExternalStore<QuoteItem[] | null>(subscribe, read, () => null);
 }
 
 /** Number of different models, not pieces. */
@@ -92,4 +98,16 @@ export function useQuoteQty(code: string) {
     () => read().find((item) => item.code === code)?.qty ?? 0,
     () => 0,
   );
+}
+
+/* ---------- Drawer ---------- */
+
+/** Opens the QuoteDrawer in the header from anywhere on the page. */
+export function openQuoteDrawer() {
+  window.dispatchEvent(new Event(OPEN_EVENT));
+}
+
+export function onQuoteDrawerOpen(listener: () => void) {
+  window.addEventListener(OPEN_EVENT, listener);
+  return () => window.removeEventListener(OPEN_EVENT, listener);
 }

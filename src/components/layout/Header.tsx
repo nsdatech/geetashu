@@ -5,11 +5,12 @@ import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { Suspense, useCallback, useState, useSyncExternalStore } from "react";
 import { Logo } from "@/components/brand/Logo";
+import { QuoteDrawer } from "@/components/product/QuoteDrawer";
 import { SearchDialog } from "@/components/search/SearchDialog";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/cn";
-import { useQuoteCount } from "@/lib/quote-store";
+import { openQuoteDrawer, useQuoteCount } from "@/lib/quote-store";
 import {
   navLinks,
   type NavSeries,
@@ -38,17 +39,14 @@ type HeaderProps = {
 /** The active segment is unknown while prerendering some dynamic routes. */
 export function Header(props: HeaderProps) {
   return (
-    <Suspense fallback={<HeaderBar {...props} overlay={false} />}>
+    <Suspense fallback={<HeaderBar {...props} segment={undefined} />}>
       <SegmentHeader {...props} />
     </Suspense>
   );
 }
 
 function SegmentHeader(props: HeaderProps) {
-  const segment = useSelectedLayoutSegment();
-  return (
-    <HeaderBar {...props} overlay={DARK_HERO_SEGMENTS.includes(segment)} />
-  );
+  return <HeaderBar {...props} segment={useSelectedLayoutSegment()} />;
 }
 
 function subscribeToScroll(onChange: () => void) {
@@ -68,8 +66,12 @@ function HeaderBar({
   series,
   spaces,
   settings,
-  overlay,
-}: HeaderProps & { overlay: boolean }) {
+  segment,
+}: HeaderProps & {
+  /** First URL segment, null on the home page, undefined while unknown. */
+  segment: string | null | undefined;
+}) {
+  const overlay = segment !== undefined && DARK_HERO_SEGMENTS.includes(segment);
   const scrolled = useScrolled();
   const quoteCount = useQuoteCount();
   const [menu, setMenu] = useState<"series" | "spaces" | null>(null);
@@ -155,7 +157,10 @@ function HeaderBar({
           />
           <IconButton
             tone={tone}
-            href="/quote"
+            // The /quote page already shows the list.
+            {...(segment === "quote"
+              ? { href: "/quote" }
+              : { onClick: openQuoteDrawer, "aria-haspopup": "dialog" })}
             label={
               quoteCount > 0
                 ? `Quote list, ${quoteCount} ${quoteCount === 1 ? "model" : "models"}`
@@ -175,6 +180,7 @@ function HeaderBar({
           />
         </div>
       </div>
+      <QuoteDrawer />
     </header>
   );
 }

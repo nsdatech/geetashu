@@ -1,78 +1,83 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { useState } from "react";
-import { useForm, type Resolver } from "react-hook-form";
+import { useLayoutEffect, useState } from "react";
+import { useForm } from "react-hook-form";
 import type { z } from "zod";
 import { Button } from "@/components/ui/Button";
-import { Checkbox } from "@/components/ui/Checkbox";
+import {
+  ConsentCheckbox,
+  Honeypot,
+  honeypotValue,
+  SendFailed,
+} from "@/components/ui/FormParts";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { SmartLink } from "@/components/ui/SmartLink";
 import { Textarea } from "@/components/ui/Textarea";
-import { telHref, whatsappHref } from "@/lib/contact";
+import { recallUtm, track } from "@/lib/analytics";
 import { requirementOptions, timelineOptions } from "@/lib/enquiry";
+import { lazyResolver, postForm, type SendError } from "@/lib/post-form";
+import { clearQuote, useQuoteItems } from "@/lib/quote-store";
 import type { QuoteRequestInput, quoteRequestSchema } from "@/lib/schemas";
+import { QuoteSent, type SentQuote } from "./QuoteSent";
 
-type Values = z.input<typeof quoteRequestSchema> & {
-  /** Honeypot: people never see it, so only bots fill it in. */
-  website?: string;
+type Values = z.input<typeof quoteRequestSchema>;
+
+const resolver = lazyResolver<Values, QuoteRequestInput>(
+  (schemas) => schemas.quoteRequestSchema,
+);
+
+type QuoteFormProps = {
+  phone: string;
+  whatsapp: string | null;
+  /** Where the form was filled in, for the sales team. */
+  source: "home" | "quote-page";
+  /** Takes over the success screen; otherwise it replaces the form. */
+  onSent?: (sent: SentQuote) => void;
 };
 
-/** Zod loads on the first submit, not with the page. */
-const resolver: Resolver<Values, unknown, QuoteRequestInput> = async (
-  values,
-  context,
-  options,
-) => {
-  const [{ zodResolver }, { quoteRequestSchema }] = await Promise.all([
-    import("@hookform/resolvers/zod"),
-    import("@/lib/schemas"),
-  ]);
-  return zodResolver(quoteRequestSchema)(values, context, options);
-};
-
-type QuoteFormProps = { phone: string; whatsapp: string | null };
-
-/**
- * Short quote request without a product list.
- * TODO(P13): POST /api/quotes does not exist yet. Until it does, and whenever it
- * fails, the visitor is told so and offered a call or WhatsApp instead.
- */
-export function QuoteForm({ phone, whatsapp }: QuoteFormProps) {
-  const [result, setResult] = useState<"sent" | "failed" | null>(null);
+/** Quote request form. The visitor's quote list is always sent along with it. */
+export function QuoteForm({ phone, whatsapp, source, onSent }: QuoteFormProps) {
+  const items = useQuoteItems() ?? [];
+  const [sent, setSent] = useState<SentQuote | null>(null);
+  const [failure, setFailure] = useState<SendError | null>(null);
   const {
     register,
     handleSubmit,
-    getValues,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm<Values, unknown, QuoteRequestInput>({
     resolver,
-    defaultValues: { items: [], source: "home" },
+    defaultValues: { items: [], source },
   });
 
-  const send = handleSubmit(async (values) => {
-    const response = await fetch("/api/quotes", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...values, website: getValues("website") }),
+  // Next keeps visited pages alive: start with an empty form on return.
+  useLayoutEffect(() => () => setSent(null), []);
+
+  const submit = (form: HTMLFormElement) =>
+    handleSubmit(async (values) => {
+      const result = await postForm<{ number: number }>("/api/quotes", {
+        ...values,
+        items,
+        utm: recallUtm(),
+        ...honeypotValue(form),
+      });
+      if ("error" in result) {
+        setFailure(result.error);
+        return;
+      }
+      track("quote_submit", {
+        models: items.length,
+        requirement: values.requirementType,
+        source,
+      });
+      reset();
+      clearQuote();
+      (onSent ?? setSent)({ number: result.data.number, items });
     });
-    setResult(response.ok ? "sent" : "failed");
-  });
 
-  if (result === "sent") {
-    return (
-      <p role="status" className="rounded-input bg-paper p-6 text-lead">
-        Thank you. Your request has reached us and our team will get back to
-        you.
-      </p>
-    );
-  }
-
-  const chat = whatsappHref(
-    whatsapp,
-    "Hi Gee Tashu, I'd like a quote. Please share options and pricing.",
-  );
+  if (sent)
+    return <QuoteSent sent={sent} phone={phone} whatsapp={whatsapp} as="h3" />;
 
   return (
     // method="post" keeps personal details out of the URL if JS has not loaded.
@@ -81,11 +86,17 @@ export function QuoteForm({ phone, whatsapp }: QuoteFormProps) {
       action="/api/quotes"
       noValidate
       onSubmit={(event) => {
-        setResult(null);
-        // Rejects when the browser is offline.
-        send(event).catch(() => setResult("failed"));
+        setFailure(null);
+        // Rejects when the validation code cannot load, e.g. offline.
+        submit(event.currentTarget)(event).catch(() => setFailure("failed"));
       }}
     >
+      {source === "home" && items.length > 0 && (
+        <p className="mb-5 rounded-input bg-paper px-4.5 py-3.5 text-ui">
+          The {items.length === 1 ? "model" : `${items.length} models`} in your
+          quote list will be sent with this request.
+        </p>
+      )}
       <div className="grid gap-x-3.5 gap-y-4 md:grid-cols-2">
         <Input
           label="Full name"
@@ -132,7 +143,9 @@ export function QuoteForm({ phone, whatsapp }: QuoteFormProps) {
           })}
         />
         <Textarea
-          label="Model codes, quantities or message"
+          label={
+            items.length > 0 ? "Message" : "Model codes, quantities or message"
+          }
           rows={3}
           wrapperClassName="md:col-span-2"
           error={errors.message?.message}
@@ -140,57 +153,20 @@ export function QuoteForm({ phone, whatsapp }: QuoteFormProps) {
         />
       </div>
 
-      <div aria-hidden className="sr-only">
-        <label>
-          Website
-          <input
-            type="text"
-            tabIndex={-1}
-            autoComplete="off"
-            {...register("website")}
-          />
-        </label>
-      </div>
-
-      <Checkbox
-        required
+      <Honeypot />
+      <ConsentCheckbox
         wrapperClassName="mt-3"
-        label={
-          <>
-            I agree to be contacted about my enquiry, as described in the{" "}
-            <SmartLink href="/privacy-policy" className="underline">
-              privacy policy
-            </SmartLink>
-            .
-          </>
-        }
         error={errors.consent?.message}
         {...register("consent")}
       />
 
-      {result === "failed" && (
-        <p
-          role="alert"
-          className="mt-4 rounded-input border border-danger p-4 text-ui"
-        >
-          Sorry, your request was not sent. Please call{" "}
-          <a
-            href={telHref(phone)}
-            className="font-medium whitespace-nowrap underline"
-          >
-            {phone}
-          </a>
-          {chat && (
-            <>
-              {" "}
-              or{" "}
-              <SmartLink href={chat} className="font-medium underline">
-                message us on WhatsApp
-              </SmartLink>
-            </>
-          )}
-          .
-        </p>
+      {failure && (
+        <SendFailed
+          error={failure}
+          phone={phone}
+          whatsapp={whatsapp}
+          whatsappText="Hi Gee Tashu, I'd like a quote. Please share options and pricing."
+        />
       )}
 
       <Button

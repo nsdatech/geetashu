@@ -30,7 +30,11 @@ export async function ContactInfo() {
           </address>
           {hours && <p className="mt-2">{hours}</p>}
           {mapUrl && (
-            <SmartLink href={mapUrl} className={linkClasses}>
+            <SmartLink
+              href={mapUrl}
+              data-track="directions"
+              className={linkClasses}
+            >
               Get directions
             </SmartLink>
           )}

@@ -38,10 +38,10 @@ Text index on code, series name, backType.
 
 **Space** `{ slug, name, line, image, recommendedSeries: ObjectId[] }` — executive-cabins, workstations, home-office, meeting-visitor, training-education, cafeteria-lounge.
 
-**QuoteRequest** `{ name, phone /* Indian mobile */, email?, company?, city, requirementType: "office"|"institution"|"government-gem"|"architect-designer"|"dealer"|"home", timeline?: "immediate"|"1-3-months"|"later", items: { product: ObjectId, code, qty }[], message?, consent: true, status: "new"|"contacted"|"quoted"|"won"|"lost", notes?, source, utm? }`
+**QuoteRequest** `{ number /* 1001, 1002 … */, name, phone /* Indian mobile */, email?, company?, city, requirementType: "office"|"institution"|"government-gem"|"architect-designer"|"dealer"|"home", timeline?: "immediate"|"1-3-months"|"later", items: { product: ObjectId, code, qty }[], message?, consent: true, status: "new"|"contacted"|"quoted"|"won"|"lost", notes?, source, utm? }`
 
 **ContactMessage** `{ name, phone, email?, message, consent, status }`
-**CatalogueLead** `{ phone?, name?, downloadedAt }` (download works even if they skip the field)
+**CatalogueLead** `{ phone?, name?, consent? /* required with a phone */, downloadedAt }` (download works even if they skip the field)
 **SiteSettings** (single) `{ phones: string[], whatsapp, email, address, mapUrl?, hours?, instagram, gemUrl?, catalogueUrl, stats: { value, label }[] }`
 **AdminUser** `{ email, passwordHash, name, role }`
 
@@ -87,6 +87,7 @@ AUTH_URL=http://localhost:3000
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 RESEND_API_KEY=
 QUOTE_NOTIFY_EMAIL=
+QUOTE_FROM_EMAIL=
 UPSTASH_REDIS_REST_URL=
 UPSTASH_REDIS_REST_TOKEN=
 NEXT_PUBLIC_GA_ID=

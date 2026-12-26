@@ -2,7 +2,7 @@
 
 import { Minus, Plus } from "lucide-react";
 import { useState } from "react";
-import { clampQty, MAX_QTY } from "@/lib/quote-store";
+import { clampQty, MAX_QTY } from "@/lib/quote-items";
 
 const buttonClasses =
   "flex size-12 shrink-0 items-center justify-center rounded-pill transition-colors hover:bg-stone disabled:pointer-events-none disabled:opacity-35 [&_svg]:size-4";
