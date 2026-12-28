@@ -1,6 +1,7 @@
 import { ArrowRight, Download } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { ChairStage } from "@/components/motion/ChairStage";
 import { HeroIntro } from "@/components/motion/HeroIntro";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -15,32 +16,34 @@ export async function Hero() {
 
   return (
     <HeroIntro className="relative overflow-hidden bg-esp-900 text-on-dark lg:min-h-225">
-      <div className="relative h-110 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[calc(56.25rem*1275/1458)]">
+      <div className="relative h-120 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[calc(56.25rem*1275/1458)]">
         <div data-hero="image" className="absolute inset-0 overflow-hidden">
-          <Image
-            src="/images/lifestyle/hero-cover-wide.jpg"
-            alt="Gee Tashu Diamond Series GHD-1912 executive chair in tan"
-            width={1275}
-            height={1458}
-            preload
-            fetchPriority="high"
-            sizes="(min-width: 1024px) 790px, 385px"
-            className="absolute top-0 -right-7.5 h-full w-auto max-w-none lg:right-0 lg:w-full lg:object-cover lg:object-right"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-linear-to-b from-esp-900 to-transparent to-25% lg:to-18%"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-0 hidden bg-linear-to-r from-esp-900 to-transparent to-35% lg:block"
-          />
+          <ChairStage label="Rotating 3D illustration of the tan Gee Tashu GHD-1912 executive chair">
+            <Image
+              src="/images/lifestyle/hero-cover-wide.jpg"
+              alt="Gee Tashu Diamond Series GHD-1912 executive chair in tan"
+              width={1275}
+              height={1458}
+              preload
+              fetchPriority="high"
+              sizes="(min-width: 1024px) 790px, 385px"
+              className="absolute top-0 -right-7.5 h-full w-auto max-w-none lg:right-0 lg:w-full lg:object-cover lg:object-right"
+            />
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-linear-to-b from-esp-900 to-transparent to-25% lg:to-18%"
+            />
+            <div
+              aria-hidden
+              className="absolute inset-0 hidden bg-linear-to-r from-esp-900 to-transparent to-35% lg:block"
+            />
+          </ChairStage>
         </div>
 
         <Link
           data-hero="tag"
           href="/products/ghd-1912"
-          className="absolute bottom-4 left-5 flex items-center gap-3 rounded-pill border border-on-dark/16 bg-esp-800/80 py-2.5 pr-5 pl-2.5 text-small leading-snug backdrop-blur-md hover:border-on-dark/40 md:left-6 lg:top-82 lg:right-[min(27vw,400px)] lg:bottom-auto lg:left-auto"
+          className="absolute bottom-4 left-5 flex items-center gap-3 rounded-pill border border-on-dark/16 bg-esp-800/80 py-2.5 pr-5 pl-2.5 text-small leading-snug backdrop-blur-md hover:border-on-dark/40 md:left-6 lg:right-56 lg:bottom-8 lg:left-auto xl:right-67"
         >
           <span className="flex size-7.5 shrink-0 items-center justify-center rounded-pill bg-cog-500 after:size-2 after:rounded-pill after:bg-paper" />
           <span className="whitespace-nowrap">
