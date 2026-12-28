@@ -43,3 +43,6 @@ next-env.d.ts
 
 # phase runner output
 /logs/
+
+# internal docs: specs, prompts, design references (kept locally only)
+/docs/
