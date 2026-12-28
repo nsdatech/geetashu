@@ -507,7 +507,7 @@ export function mountChair(
     );
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // Keep the chair clear of the header above and the product tag below.
+    // Keep the chair clear of the header above and the pause button below.
     const [top, bottom] = h >= 640 ? [112, 128] : [66, 84];
     const fit = Math.max((1.5 * h) / (h - top - bottom), 1.12 / camera.aspect);
     distance = fit / (2 * Math.tan((camera.fov * Math.PI) / 360));

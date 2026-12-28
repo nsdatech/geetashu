@@ -1,6 +1,5 @@
 import { ArrowRight, Download } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { ChairStage } from "@/components/motion/ChairStage";
 import { HeroIntro } from "@/components/motion/HeroIntro";
 import { Button } from "@/components/ui/Button";
@@ -39,22 +38,6 @@ export async function Hero() {
             />
           </ChairStage>
         </div>
-
-        <Link
-          data-hero="tag"
-          href="/products/ghd-1912"
-          className="absolute bottom-4 left-5 flex items-center gap-3 rounded-pill border border-on-dark/16 bg-esp-800/80 py-2.5 pr-5 pl-2.5 text-small leading-snug backdrop-blur-md hover:border-on-dark/40 md:left-6 lg:right-56 lg:bottom-8 lg:left-auto xl:right-67"
-        >
-          <span className="flex size-7.5 shrink-0 items-center justify-center rounded-pill bg-cog-500 after:size-2 after:rounded-pill after:bg-paper" />
-          <span className="whitespace-nowrap">
-            <span className="block font-medium text-paper">
-              Diamond Series · GHD-1912
-            </span>
-            <span className="block text-on-dark-muted">
-              Executive high-back
-            </span>
-          </span>
-        </Link>
       </div>
 
       <div className="relative wrap pt-4 lg:pointer-events-none lg:pt-50">

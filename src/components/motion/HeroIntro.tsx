@@ -23,7 +23,7 @@ function paintedTooLongAgo() {
 }
 
 /**
- * Hero entrance. Children opt in with data-hero="image" | "line" | "tag".
+ * Hero entrance. Children opt in with data-hero="image" | "line".
  * On a slow connection the hero is already painted when GSAP arrives; the intro
  * is skipped then, because hiding visible content would look like a glitch.
  */
@@ -59,11 +59,6 @@ export function HeroIntro({
           clearProps: "transform,opacity",
         },
         0,
-      )
-      .from(
-        "[data-hero=tag]",
-        { opacity: 0, duration: 0.8, clearProps: "opacity" },
-        0.8,
       );
   });
 
